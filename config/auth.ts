@@ -7,7 +7,7 @@ import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcrypt";
 import { createInitialFinance } from "@/app/_lib/createInitialFinance";
 
-// Google provider
+// Google provider (next auth automatically apply google client id and secret)
 const googleProviders = Google({
   authorization: {
     params: {
@@ -57,7 +57,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [googleProviders, credentialsProvider],
 
   callbacks: {
-    // This authorized happens after sign in and we need it just if we have credentials (we don't need it if we just have google provider)
+    // This authorized happens after signin and we need it just if we have credentials (we don't need it if we just have google provider)
     authorized({
       auth,
       request,
